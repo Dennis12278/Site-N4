@@ -1,0 +1,123 @@
+<div class="perfil-publico-page">
+
+    <app-sidebar></app-sidebar>
+
+    <main class="perfil-publico-content">
+
+        <div class="page-title">
+
+            <h1>{{ ehMeuPerfil ? 'Perfil Público' : 'Perfil' }}</h1>
+
+            <p *ngIf="ehMeuPerfil">
+                Visualize como seu perfil aparece para outros usuários.
+            </p>
+
+            <p *ngIf="!ehMeuPerfil">
+                Perfil público de {{ nome || 'usuário' }}.
+            </p>
+
+        </div>
+
+
+        <section class="perfil-nao-encontrado" *ngIf="naoEncontrado">
+
+            <h2>Usuário não encontrado</h2>
+
+            <button type="button" class="botao-seguir" (click)="buscarUsuarios()">
+                Buscar usuários
+            </button>
+
+        </section>
+
+
+        <section class="perfil-publico-card" *ngIf="!naoEncontrado">
+
+            <div class="perfil-avatar">
+
+                <img
+                    *ngIf="avatarUrl"
+                    [src]="avatarUrl"
+                    alt="Avatar"
+                    class="perfil-avatar-foto"
+                >
+
+                <span *ngIf="!avatarUrl">
+                    <i class="bi bi-person-fill"></i>
+                </span>
+
+            </div>
+
+
+            <div class="perfil-info">
+
+                <h2>{{ nome || 'Usuário' }}</h2>
+
+                <span>{{ arroba }}</span>
+
+                <div class="perfil-acoes" *ngIf="!ehMeuPerfil && !carregando">
+
+                    <button
+                        type="button"
+                        class="botao-seguir"
+                        [class.seguindo]="segue"
+                        [disabled]="salvandoSeguir"
+                        (click)="alternarSeguir()"
+                    >
+                        <i class="bi" [ngClass]="segue ? 'bi-person-check-fill' : 'bi-person-plus'"></i>
+                        {{ segue ? 'Seguindo' : 'Seguir' }}
+                    </button>
+
+                </div>
+
+                <p *ngIf="privado">
+                    Este perfil é privado.
+                </p>
+
+                <p *ngIf="biografia">
+                    {{ biografia }}
+                </p>
+
+                <p *ngIf="!biografia && !carregando && !privado">
+                    Este usuário ainda não adicionou uma biografia.
+                </p>
+
+                <div class="perfil-links" *ngIf="listaLinks.length > 0">
+
+                    <span *ngFor="let link of listaLinks">
+                        {{ link }}
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="perfil-estatisticas" *ngIf="!privado">
+
+                <div>
+                    <strong>{{ titulos }}</strong>
+                    <span>Títulos</span>
+                </div>
+
+                <div>
+                    <strong>{{ publicacoes }}</strong>
+                    <span>Publicações</span>
+                </div>
+
+                <div>
+                    <strong>{{ colecoes }}</strong>
+                    <span>Coleções</span>
+                </div>
+
+                <div>
+                    <strong>{{ grupos }}</strong>
+                    <span>Grupos</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>

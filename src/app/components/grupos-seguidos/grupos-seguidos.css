@@ -1,0 +1,835 @@
+/* =========================================
+   PÁGINA
+========================================= */
+
+.grupos-page {
+    width: 100%;
+    min-height: calc(100vh - 90px);
+
+    display: flex;
+
+    background: #20272b;
+
+    color: #e8edf0;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   MENU LATERAL
+========================================= */
+
+.profile-sidebar {
+    width: 350px;
+    min-width: 350px;
+
+    min-height: calc(100vh - 90px);
+
+    padding: 35px 25px 35px 48px;
+
+    box-sizing: border-box;
+
+    background: #20272b;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+
+/* =========================================
+   ITEM DO MENU
+========================================= */
+
+.sidebar-item {
+    width: 323px;
+    height: 60px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: #aebbc2;
+
+    padding: 0 22px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 22px;
+
+    font-size: 18px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        color .2s ease;
+}
+
+
+.sidebar-item i {
+    width: 24px;
+
+    font-size: 20px;
+
+    text-align: center;
+
+    color: #aebbc2;
+
+    transition: color .2s ease;
+}
+
+
+/* =========================================
+   EFEITO AO PASSAR O MOUSE
+========================================= */
+
+.sidebar-item:hover {
+    background: #2b353a;
+
+    color: #70c9df;
+}
+
+
+.sidebar-item:hover i {
+    color: #70c9df;
+}
+
+
+/* =========================================
+   ITEM ATIVO
+========================================= */
+
+.sidebar-item.active {
+    background: #3a474e;
+
+    color: #ffffff;
+}
+
+
+.sidebar-item.active i {
+    color: #70c9df;
+}
+
+
+.sidebar-item.active:hover {
+    background: #3a474e;
+
+    color: #ffffff;
+}
+
+
+/* =========================================
+   CONTEÚDO
+========================================= */
+
+.grupos-content {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 45px 45px 60px 38px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   TOPO
+========================================= */
+
+.grupos-topo {
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+    margin-bottom: 28px;
+}
+
+
+.titulo-area {
+    min-width: 0;
+}
+
+
+.grupos-topo h1 {
+    margin: 0 0 7px;
+
+    color: #ffffff;
+
+    font-size: 25px;
+
+    font-weight: 600;
+}
+
+
+.grupos-topo p {
+    margin: 0;
+
+    color: #718087;
+
+    font-size: 14px;
+}
+
+
+/* =========================================
+   AÇÕES
+========================================= */
+
+.acoes {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+/* =========================================
+   PESQUISA
+========================================= */
+
+.pesquisa {
+    width: 285px;
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    background: #252e33;
+
+    border: 1px solid #303a40;
+
+    border-radius: 6px;
+}
+
+
+.pesquisa i {
+    color: #718087;
+
+    font-size: 16px;
+}
+
+
+.pesquisa input {
+    width: 100%;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color: #e9edef;
+
+    font-size: 13px;
+}
+
+
+.pesquisa input::placeholder {
+    color: #66737a;
+}
+
+
+.pesquisa:focus-within {
+    border-color: #70c9df;
+}
+
+
+/* =========================================
+   ORDENAÇÃO
+========================================= */
+
+.ordenacao {
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    background: #252e33;
+
+    border: 1px solid #303a40;
+
+    border-radius: 6px;
+
+    overflow: hidden;
+}
+
+
+.ordenacao button {
+    height: 100%;
+
+    border: none;
+
+    padding: 0 16px;
+
+    background: transparent;
+
+    color: #87939a;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        color .2s ease;
+}
+
+
+.ordenacao button:hover {
+    background: #2b353a;
+
+    color: #70c9df;
+}
+
+
+.ordenacao button.active {
+    background: #303a40;
+
+    color: #ffffff;
+}
+
+
+/* =========================================
+   LISTA
+========================================= */
+
+.grupos-lista {
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+
+/* =========================================
+   CARD DO GRUPO
+========================================= */
+
+.grupo-card {
+    width: 100%;
+
+    min-height: 112px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 22px;
+
+    padding: 20px 28px;
+
+    box-sizing: border-box;
+
+    background: #252e33;
+
+    border: 1px solid #303a40;
+
+    border-radius: 6px;
+
+    transition: background .2s ease;
+}
+
+
+.grupo-card:hover {
+    background: #293237;
+}
+
+
+/* =========================================
+   AVATAR DO GRUPO
+========================================= */
+
+.grupo-avatar {
+    width: 72px;
+    height: 72px;
+
+    flex-shrink: 0;
+
+    border-radius: 6px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #4d3870;
+
+    color: #ffffff;
+
+    font-size: 22px;
+
+    font-weight: 600;
+
+    letter-spacing: .5px;
+}
+
+
+/* =========================================
+   INFORMAÇÕES
+========================================= */
+
+.grupo-info {
+    flex: 1;
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+/* =========================================
+   NOME
+========================================= */
+
+.grupo-nome {
+    display: flex;
+
+    align-items: center;
+
+    margin-bottom: 9px;
+}
+
+
+.grupo-nome strong {
+    color: #dce2e5;
+
+    font-size: 16px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   DETALHES
+========================================= */
+
+.grupo-detalhes {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #718087;
+
+    font-size: 12px;
+
+    flex-wrap: wrap;
+}
+
+
+.grupo-detalhes span {
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   DEIXAR DE SEGUIR
+========================================= */
+
+.deixar-seguir {
+    flex-shrink: 0;
+
+    border: none;
+
+    background: transparent;
+
+    color: #aebbc2;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    padding: 10px;
+
+    transition: color .2s ease;
+}
+
+
+.deixar-seguir:hover {
+    color: #70c9df;
+}
+
+
+/* =========================================
+   NENHUM GRUPO
+========================================= */
+
+.nenhum-grupo {
+    width: 100%;
+
+    min-height: 185px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+    box-sizing: border-box;
+
+    background: #252e33;
+
+    border: 1px solid #303a40;
+
+    border-radius: 6px;
+}
+
+
+/* =========================================
+   ÍCONE
+========================================= */
+
+.nenhum-icone {
+    width: 48px;
+    height: 48px;
+
+    margin-bottom: 12px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #303a40;
+
+    color: #70c9df;
+
+    font-size: 20px;
+}
+
+
+/* =========================================
+   TEXTO VAZIO
+========================================= */
+
+.nenhum-grupo h2 {
+    margin: 0 0 7px;
+
+    color: #e9edef;
+
+    font-size: 16px;
+
+    font-weight: 600;
+}
+
+
+.nenhum-grupo p {
+    margin: 0;
+
+    color: #7f8b92;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   RESPONSIVO
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .profile-sidebar {
+        width: 280px;
+
+        min-width: 280px;
+
+        padding-left: 25px;
+    }
+
+
+    .sidebar-item {
+        width: 100%;
+
+        font-size: 16px;
+    }
+
+
+    .grupos-topo {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+
+    .acoes {
+        width: 100%;
+    }
+
+}
+
+
+@media (max-width: 850px) {
+
+    .grupos-page {
+        flex-direction: column;
+    }
+
+
+    .profile-sidebar {
+        width: 100%;
+
+        min-width: 0;
+
+        min-height: auto;
+
+        padding: 15px;
+
+        flex-direction: row;
+
+        overflow-x: auto;
+    }
+
+
+    .sidebar-item {
+        width: auto;
+
+        min-width: 170px;
+    }
+
+
+    .grupos-content {
+        padding: 30px 20px;
+    }
+
+
+    .acoes {
+        width: 100%;
+
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+
+    .pesquisa {
+        width: 100%;
+    }
+
+
+    .ordenacao {
+        width: fit-content;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .grupo-card {
+        align-items: flex-start;
+
+        flex-wrap: wrap;
+
+        padding: 18px;
+    }
+
+
+    .grupo-info {
+        padding-top: 5px;
+    }
+
+
+    .deixar-seguir {
+        margin-left: 94px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .grupos-content {
+        padding: 20px 15px;
+    }
+
+
+    .grupo-avatar {
+        width: 60px;
+        height: 60px;
+
+        font-size: 19px;
+    }
+
+
+    .grupo-nome {
+        flex-wrap: wrap;
+    }
+
+
+    .grupo-detalhes {
+        flex-wrap: wrap;
+    }
+
+}
+
+/* ===== CRIAR GRUPO ===== */
+
+.botao-criar-grupo {
+    height: 36px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #5fd3ee;
+    border: none;
+    border-radius: 6px;
+    color: #152126;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.modal-grupo-fundo {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-grupo {
+    width: 480px;
+    max-width: calc(100vw - 32px);
+    background: #29343a;
+    border: 1px solid #3d4b52;
+    border-radius: 10px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    color: #e4e9ec;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-grupo-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid #3d4b52;
+}
+
+.modal-grupo-topo h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.botao-fechar-grupo {
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: #9aa7ac;
+    cursor: pointer;
+}
+
+.modal-grupo-corpo {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.modal-grupo-corpo label {
+    font-size: 11px;
+    color: #7f8d93;
+    letter-spacing: 0.5px;
+    margin-top: 6px;
+}
+
+.modal-grupo-corpo input,
+.modal-grupo-corpo textarea {
+    background: #222b30;
+    border: 1px solid #3d4b52;
+    border-radius: 7px;
+    color: #e4e9ec;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.modal-grupo-corpo input:focus,
+.modal-grupo-corpo textarea:focus {
+    border-color: #5fd3ee;
+}
+
+.dica-grupo {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: #7f8d93;
+}
+
+.modal-grupo-rodape {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 18px;
+    border-top: 1px solid #3d4b52;
+}
+
+.botao-cancelar-grupo,
+.botao-salvar-grupo {
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.botao-cancelar-grupo {
+    background: transparent;
+    border: 1px solid #3d4b52;
+    color: #cdd6da;
+}
+
+.botao-salvar-grupo {
+    background: #5fd3ee;
+    border: none;
+    color: #152126;
+    font-weight: 700;
+}
+
+.botao-salvar-grupo:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}

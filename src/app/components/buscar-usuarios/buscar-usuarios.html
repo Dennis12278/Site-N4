@@ -1,0 +1,90 @@
+<div class="buscar-page">
+
+    <app-sidebar></app-sidebar>
+
+    <main class="buscar-content">
+
+        <div class="topo">
+
+            <h1>Buscar usuários</h1>
+
+            <p>Pesquise pelo nome para encontrar e seguir outras pessoas.</p>
+
+        </div>
+
+
+        <div class="pesquisa">
+
+            <i class="bi bi-search"></i>
+
+            <input
+                type="text"
+                placeholder="Digite o nome do usuário..."
+                [(ngModel)]="texto"
+                (ngModelChange)="aoDigitar()"
+                (keydown.enter)="buscarAgora()"
+                autofocus
+            >
+
+        </div>
+
+
+        <section class="lista" *ngIf="resultados.length > 0">
+
+            <article
+                class="usuario-card"
+                *ngFor="let usuario of resultados"
+                (click)="abrirPerfil(usuario)"
+            >
+
+                <div class="avatar">
+
+                    <img *ngIf="usuario.avatar" [src]="usuario.avatar" [alt]="usuario.nome">
+
+                    <span *ngIf="!usuario.avatar">{{ inicial(usuario.nome) }}</span>
+
+                </div>
+
+                <div class="info">
+                    <strong>{{ usuario.nome }}</strong>
+                    <span>Ver perfil</span>
+                </div>
+
+                <i class="bi bi-chevron-right"></i>
+
+            </article>
+
+        </section>
+
+
+        <section class="vazio" *ngIf="!carregando && !buscou">
+
+            <i class="bi bi-person-plus"></i>
+
+            <h2>Encontre outras pessoas.</h2>
+
+            <p>Os resultados aparecem enquanto você digita.</p>
+
+        </section>
+
+
+        <section class="vazio" *ngIf="!carregando && buscou && resultados.length === 0">
+
+            <i class="bi bi-emoji-neutral"></i>
+
+            <h2>Nenhum usuário encontrado.</h2>
+
+            <p>Tente buscar por outro nome.</p>
+
+        </section>
+
+
+        <section class="vazio" *ngIf="carregando">
+
+            <p>Buscando...</p>
+
+        </section>
+
+    </main>
+
+</div>
